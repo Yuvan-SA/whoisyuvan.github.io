@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The personal portfolio of Yuvan Amdekar — CSE AI/ML student, basketball player, and curious traveller.">
+  <title>Yuvan Amdekar | Personal Portfolio</title>
+  <style>
+    :root {
+      --bg: #080b12; --panel: #111722; --panel2: #151e2b;
+      --text: #f4f6fb; --muted: #aab4c4; --line: rgba(255,255,255,.10);
+      --accent: #7cafff; --accent2: #9be7d4; --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: radial-gradient(ellipse at 80% 0%, #17243a 0, transparent 36%), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(8,11,18,.82); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .04em; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .navlinks a:hover { color: var(--text); }
+    .hero { min-height: 590px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 48px; padding: 84px 0 72px; }
+    .eyebrow { color: var(--accent2); text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 800; }
+    h1 { font-size: clamp(3.2rem, 8vw, 6.4rem); line-height: .98; letter-spacing: -.065em; margin: 18px 0 22px; }
+    h1 span { color: var(--accent); }
+    .intro { color: var(--muted); max-width: 620px; font-size: 1.12rem; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn { padding: 12px 19px; border-radius: 999px; border: 1px solid var(--line); font-weight: 700; font-size: .92rem; }
+    .btn.primary { background: var(--accent); color: #07101e; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); transition: .2s ease; }
+    .hero-photo { min-height: 390px; border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: linear-gradient(145deg,#1b2c43,#101722); position: relative; }
+    .hero-photo img { width: 100%; height: 100%; min-height: 390px; object-fit: cover; display: block; }
+    .photo-note { position: absolute; inset: auto 16px 16px; padding: 10px 14px; border-radius: 14px; background: rgba(5,9,15,.78); color: #dbe5f5; font-size: .82rem; backdrop-filter: blur(8px); }
+    section { padding: 74px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+    .section-head h2 { margin: 6px 0 0; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; line-height: 1.1; }
+    .section-head p { color: var(--muted); max-width: 440px; margin: 0; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .panel { background: linear-gradient(145deg, var(--panel2), var(--panel)); border: 1px solid var(--line); border-radius: 22px; padding: 26px; }
+    .panel h3 { margin: 0 0 10px; font-size: 1.15rem; }
+    .panel p { margin: 0; color: var(--muted); }
+    .tags { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 20px; }
+    .tag { border: 1px solid var(--line); background: rgba(255,255,255,.04); padding: 7px 12px; border-radius: 99px; color: #d5dfed; font-size: .82rem; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .feature { overflow: hidden; padding: 0; }
+    .feature img { width: 100%; height: 220px; object-fit: cover; display: block; background: #1a2637; }
+    .feature-copy { padding: 22px; }
+    .feature-copy h3 { margin: 0 0 7px; }
+    .feature-copy p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .gallery figure { margin: 0; border-radius: 18px; overflow: hidden; background: var(--panel); border: 1px solid var(--line); }
+    .gallery img { display: block; width: 100%; height: 230px; object-fit: cover; background: #1a2637; }
+    .gallery figcaption { padding: 11px 14px; color: var(--muted); font-size: .85rem; }
+    .closing { display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .closing h2 { font-size: clamp(2rem,4vw,3rem); line-height: 1.1; margin: 0 0 10px; }
+    .closing p { color: var(--muted); margin: 0; }
+    footer { padding: 26px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    @media (max-width: 780px) {
+      .navlinks { gap: 12px; font-size: .8rem; }
+      .hero { grid-template-columns: 1fr; padding-top: 60px; gap: 28px; }
+      .hero-photo { min-height: 300px; }
+      .hero-photo img { min-height: 300px; max-height: 430px; }
+      .cards { grid-template-columns: 1fr 1fr; }
+      .gallery { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 30px, var(--max)); }
+      nav { align-items: flex-start; padding: 16px 0; flex-direction: column; }
+      .navlinks { width: 100%; overflow-x: auto; padding-bottom: 3px; }
+      .about-grid, .cards, .gallery { grid-template-columns: 1fr; }
+      .section-head, .closing { align-items: flex-start; flex-direction: column; }
+      section { padding: 56px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">YUVAN<span>.</span></a>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#interests">Interests</a><a href="#gallery">Gallery</a><a href="#contact">Connect</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">Student · Athlete · Explorer</div>
+        <h1>Hi, I'm<br><span>Yuvan Amdekar.</span></h1>
+        <p class="intro">I’m a Computer Science Engineering student specialising in Artificial Intelligence and Machine Learning at PCCOE, Nigdi, Pune. I enjoy learning, competing on the basketball court, celebrating India’s vibrant festivals and discovering new places.</p>
+        <div class="actions">
+          <a class="btn primary" href="#about">Get to know me</a>
+          <a class="btn" href="#gallery">Explore my photos</a>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="images/yuvan-profile.jpg" alt="Portrait of Yuvan Amdekar" onerror="this.style.display='none'">
+        <div class="photo-note">Add your favourite portrait as <strong>images/yuvan-profile.jpg</strong></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">A little about me</div><h2>Curious by nature.<br>Driven by experience.</h2></div>
+          <p>My interests bring together technology, sport, culture and travel. This is a space to share the experiences that shape who I am.</p>
+        </div>
+        <div class="about-grid">
+          <article class="panel">
+            <h3>Education</h3>
+            <p>Currently studying <strong>Computer Science Engineering (AI &amp; ML)</strong> at <strong>PCCOE, Nigdi, Pune</strong>.</p>
+            <div class="tags"><span class="tag">Computer Science</span><span class="tag">Artificial Intelligence</span><span class="tag">Machine Learning</span></div>
+          </article>
+          <article class="panel">
+            <h3>What I value</h3>
+            <p>Learning new things, staying dedicated to my goals, being part of a team, appreciating my culture and staying open to the world.</p>
+            <div class="tags"><span class="tag">Curiosity</span><span class="tag">Discipline</span><span class="tag">Teamwork</span><span class="tag">Exploration</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Beyond the classroom</div><h2>Things I love doing.</h2></div>
+          <p>Three important parts of my life, each with its own stories and memories.</p>
+        </div>
+        <div class="cards">
+          <article class="panel feature">
+            <img src="images/basketball.jpg" alt="Yuvan playing basketball" onerror="this.style.display='none'">
+            <div class="feature-copy"><h3>Basketball</h3><p>I love playing basketball at a professional and competitive level. The game keeps me focused, disciplined and motivated to improve.</p></div>
+          </article>
+          <article class="panel feature">
+            <img src="images/festival.jpg" alt="Indian festival celebration" onerror="this.style.display='none'">
+            <div class="feature-copy"><h3>Indian Festivals</h3><p>I enjoy celebrating Indian festivals and being part of the traditions, colours, food and togetherness that make them special.</p></div>
+          </article>
+          <article class="panel feature">
+            <img src="images/travel.jpg" alt="Travel landscape" onerror="this.style.display='none'">
+            <div class="feature-copy"><h3>Travelling</h3><p>Exploring different places has given me memorable experiences, from the beauty of Kashmir to travelling in Germany during my 9th-grade years.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">Captured moments</div><h2>My photo gallery.</h2></div>
+          <p>Replace these sample image paths with your own photographs. Add as many gallery items as you like.</p>
+        </div>
+        <div class="gallery">
+          <figure><img src="images/festival-1.jpg" alt="Festival memory 1" onerror="this.style.display='none'"><figcaption>Festival celebrations</figcaption></figure>
+          <figure><img src="images/festival-2.jpg" alt="Festival memory 2" onerror="this.style.display='none'"><figcaption>Culture and traditions</figcaption></figure>
+          <figure><img src="images/basketball-1.jpg" alt="Basketball memory 1" onerror="this.style.display='none'"><figcaption>On the basketball court</figcaption></figure>
+          <figure><img src="images/basketball-2.jpg" alt="Basketball memory 2" onerror="this.style.display='none'"><figcaption>Game day</figcaption></figure>
+          <figure><img src="images/kashmir.jpg" alt="Kashmir travel memory" onerror="this.style.display='none'"><figcaption>Kashmir</figcaption></figure>
+          <figure><img src="images/germany.jpg" alt="Germany travel memory" onerror="this.style.display='none'"><figcaption>Germany — a memorable trip in 9th grade</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap closing">
+        <div><div class="eyebrow">Thanks for visiting</div><h2>Every picture tells a story.<br>Here's a little of mine.</h2><p>More experiences, memories and learning journeys ahead.</p></div>
+        <!-- Add your public email or social profile link below if you want visitors to contact you. -->
+        <a class="btn primary" href="#home">Back to top ↑</a>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> Yuvan Amdekar</span><span>Personal portfolio · Made with HTML &amp; CSS</span></div></footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>
